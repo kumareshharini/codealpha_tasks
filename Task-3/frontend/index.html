@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Stay | Hotel Reservation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">Grand<span>Stay</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#bookingDetails">My Booking</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#rooms" class="nav-btn">Book Now</a>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">WELCOME TO GRAND STAY</p>
+
+            <h1>Experience Comfort<br>
+                & Luxury</h1>
+
+            <p>
+                Discover the perfect place to relax,
+                unwind and enjoy your stay.
+            </p>
+
+            <a href="#rooms" class="primary-btn">
+                Explore Rooms
+            </a>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <h2>Find Your Perfect Room</h2>
+
+        <div class="search-box">
+
+            <div>
+                <label>Check-in Date</label>
+                <input type="date" id="checkIn">
+            </div>
+
+            <div>
+                <label>Check-out Date</label>
+                <input type="date" id="checkOut">
+            </div>
+
+            <div>
+                <label>Room Category</label>
+                <select id="category">
+                    <option value="All">All Rooms</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Deluxe">Deluxe</option>
+                    <option value="Suite">Suite</option>
+                </select>
+            </div>
+
+            <button onclick="searchRooms()">
+                Search Rooms
+            </button>
+
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="rooms-section" id="rooms">
+
+        <div class="section-heading">
+            <p>OUR ACCOMMODATION</p>
+            <h2>Explore Our Rooms</h2>
+            <span>Choose the perfect room for your stay.</span>
+        </div>
+
+        <div id="roomContainer" class="room-container">
+            <p>Loading available rooms...</p>
+        </div>
+
+        <p id="message"></p>
+
+        <!-- Booking Form -->
+        <section class="booking-section" id="bookingSection"
+                 style="display: none;">
+
+            <h2>Complete Your Reservation</h2>
+
+            <form id="bookingForm">
+
+                <input type="hidden" id="selectedRoomId">
+
+                <label>Customer Name</label>
+                <input type="text" id="customerName"
+                       placeholder="Enter your name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="customerEmail"
+                       placeholder="Enter your email" required>
+
+                <label>Check-in Date</label>
+                <input type="date" id="bookingCheckIn" required>
+
+                <label>Check-out Date</label>
+                <input type="date" id="bookingCheckOut" required>
+
+                <button type="submit" class="book-btn">
+                    Confirm Reservation
+                </button>
+
+            </form>
+
+            <div id="bookingResult"></div>
+
+        </section>
+
+    </section>
+
+    <!-- View Booking Details Section -->
+    <section class="booking-details-section" id="bookingDetails">
+
+        <h2>My Booking Details</h2>
+
+        <p>Enter your Booking ID to view your reservation.</p>
+
+        <div class="booking-search">
+
+            <input
+                type="number"
+                id="searchBookingId"
+                placeholder="Enter Booking ID"
+                min="1"
+            >
+
+            <button onclick="viewBookingDetails()">
+                Search Booking
+            </button>
+
+        </div>
+
+        <div id="bookingDetailsResult"></div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <h2>About Grand Stay</h2>
+
+        <p>
+            Grand Stay provides comfortable accommodation
+            with excellent facilities and a memorable
+            hospitality experience.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h2>Grand Stay</h2>
+        <p>Comfort, Luxury and Hospitality.</p>
+        <p>Hotel Reservation System Project</p>
+        <p>&copy; 2026 Grand Stay. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
